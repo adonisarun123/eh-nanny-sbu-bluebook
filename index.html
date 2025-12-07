@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Strategic Proposal: EzyNanny SBU</title>
+    <style>
+        :root {
+            /* Corporate Color Palette */
+            --primary: #0f172a;      /* Navy Slate */
+            --accent: #2563eb;       /* Royal Blue */
+            --accent-light: #eff6ff; /* Light Blue Background */
+            --text: #334155;         /* Dark Grey Text */
+            --text-light: #64748b;   /* Muted Text */
+            --success: #15803d;      /* Green */
+            --warning: #b45309;      /* Amber */
+            --danger: #b91c1c;       /* Red */
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --sidebar-width: 280px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: var(--white);
+            height: 100vh;
+            position: fixed;
+            top: 0; left: 0;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand h2 { font-size: 1.4rem; letter-spacing: -0.5px; color: #fff; }
+        .brand span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; display: block; margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 0.5rem; }
+        .nav-link {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.1); color: #fff; transform: translateX(4px); }
+        .nav-sub { margin-left: 1rem; border-left: 1px solid #475569; padding-left: 0.5rem; margin-top: 0.2rem; font-size: 0.85rem; }
+        .nav-sub a { padding: 0.4rem 0.6rem; opacity: 0.8; }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 4rem 5rem;
+            max-width: 1600px;
+        }
+
+        /* TYPOGRAPHY */
+        h1.doc-title { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+        .doc-subtitle { font-size: 1.1rem; color: var(--text-light); margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+
+        h2.section-header { 
+            font-size: 1.8rem; 
+            color: var(--primary); 
+            margin-top: 4rem; 
+            margin-bottom: 1.5rem; 
+            padding-bottom: 0.5rem; 
+            border-bottom: 2px solid var(--border); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+        }
+        
+        h3 { font-size: 1.3rem; color: var(--accent); margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; }
+        h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+
+        /* CARDS & CONTAINERS */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+
+        .card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card-highlight { background: var(--accent-light); border-color: #bfdbfe; }
+        .card-alert { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .card-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        th { background: var(--primary); color: var(--white); padding: 1rem; text-align: left; font-size: 0.9rem; font-weight: 600; }
+        td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        .money { font-family: 'Consolas', monospace; font-weight: 700; color: var(--accent); }
+
+        /* COMPONENTS */
+        .tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-right: 0.5rem; }
+        .tag-blue { background: #dbeafe; color: #1e40af; }
+        .tag-green { background: #dcfce7; color: #15803d; }
+        .tag-red { background: #fee2e2; color: #991b1b; }
+
+        .script-box { 
+            background: #1e293b; 
+            color: #e2e8f0; 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            font-family: 'Consolas', monospace; 
+            font-size: 0.9rem; 
+            white-space: pre-wrap; 
+            margin: 1rem 0; 
+            border-left: 4px solid var(--accent); 
+        }
+
+        /* CHECKLISTS & LISTS */
+        ul.check-list { list-style: none; }
+        ul.check-list li { position: relative; padding-left: 1.8rem; margin-bottom: 0.6rem; }
+        ul.check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 800; font-size: 1.1rem; }
+        
+        ul.risk-list { list-style: none; }
+        ul.risk-list li { position: relative; padding-left: 1.8rem; margin-bottom: 0.6rem; }
+        ul.risk-list li::before { content: "⚠️"; position: absolute; left: 0; font-size: 1rem; }
+
+        /* CUSTOM TABLE STYLES */
+        .comparison-table td:nth-child(1) { font-weight: 600; color: var(--primary); }
+        .dos-table td:nth-child(1) { border-left: 4px solid var(--success); background: #f0fdf4; }
+        .dos-table td:nth-child(2) { border-left: 4px solid var(--danger); background: #fef2f2; }
+
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; width: 100%; padding: 2rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="brand">
+            <h2>EzyHelpers</h2>
+            <span>Strategic Expansion Proposal</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#executive" class="nav-link">1. Executive Summary</a></li>
+            <li class="nav-item"><a href="#rationale" class="nav-link">2. Strategic Rationale</a></li>
+            <li class="nav-item"><a href="#product" class="nav-link">3. Product & Pricing</a></li>
+            <li class="nav-item">
+                <a href="#infrastructure" class="nav-link">4. Infrastructure (The Moat)</a>
+                <div class="nav-sub">
+                    <a href="#academy" class="nav-link">The Academy</a>
+                    <a href="#hostel" class="nav-link">Transit Hostel</a>
+                    <a href="#biosafety" class="nav-link">Bio-Safety</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#operations" class="nav-link">5. Operations & SOPs</a>
+                <div class="nav-sub">
+                    <a href="#sourcing" class="nav-link">Sourcing</a>
+                    <a href="#verification" class="nav-link">Verification</a>
+                    <a href="#replacement" class="nav-link">Replacement Protocol</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="#governance" class="nav-link">6. Governance (Client/Nanny)</a></li>
+            <li class="nav-item"><a href="#financials" class="nav-link">7. Unit Economics</a></li>
+            <li class="nav-item"><a href="#roadmap" class="nav-link">8. Execution Roadmap</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        
+        <header>
+            <h1 class="doc-title">Proposal: Creation of "EzyNanny" SBU</h1>
+            <p class="doc-subtitle">
+                <strong>From:</strong> Strategy Team | <strong>To:</strong> Board of Directors<br>
+                <strong>Subject:</strong> Launching a specialized, high-margin Strategic Business Unit (SBU) for Managed Childcare leveraging EzyHelpers' 5-year operational base.
+            </p>
+        </header>
+
+        <section id="executive">
+            <h2 class="section-header">1. Executive Summary</h2>
+            <div class="card card-highlight">
+                <p><strong>The Proposition:</strong> EzyHelpers will spin off a specialized vertical dedicated exclusively to <strong>Managed Baby Care</strong>. Unlike our general placement service, this SBU operates on a recurring revenue model with guaranteed service continuity.</p>
+            </div>
+            
+            <div class="grid-3" style="margin-top: 2rem;">
+                <div class="card">
+                    <h4>The Problem</h4>
+                    <p>Our general maids lack the training for infant care. Parents demand "Safety" and "Backups" but our current transactional model cannot support the costs of high-quality supervision.</p>
+                </div>
+                <div class="card">
+                    <h4>The Solution</h4>
+                    <p><strong>EzyNanny SBU:</strong> A managed service where we Train, House, and Supervise nannies. We don't sell a "person"; we sell a "service guarantee."</p>
+                </div>
+                <div class="card">
+                    <h4>The Financial Win</h4>
+                    <p>Shift from <strong>₹3,000 one-time fee</strong> (Maid) &rarr; to <strong>₹12,000 monthly recurring margin</strong> (Nanny). Breakeven of setup costs in Month 6.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rationale">
+            <h2 class="section-header">2. Strategic Rationale & Market Gap</h2>
+            <p>Why a separate SBU? Why not run this under the general maid banner?</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Current State (General Helpers)</h3>
+                    <ul class="risk-list" style="color: var(--text-light); margin-top: 1rem;">
+                        <li><strong>Low Trust:</strong> Candidates are unskilled.</li>
+                        <li><strong>Low Pricing Power:</strong> Clients view it as a commodity.</li>
+                        <li><strong>High Churn:</strong> No loyalty or backups.</li>
+                        <li><strong>Model:</strong> Transactional (One-time Placement).</li>
+                    </ul>
+                </div>
+                <div class="card card-success">
+                    <h3>Future State (EzyNanny SBU)</h3>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li><strong>High Trust:</strong> Vaccinated, Uniformed, Trained.</li>
+                        <li><strong>Premium Pricing:</strong> 30-40% premium over market.</li>
+                        <li><strong>Moat:</strong> Proprietary Training Academy & Hostel.</li>
+                        <li><strong>Model:</strong> Recurring Subscription (SaaS-like).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="product">
+            <h2 class="section-header">3. Product Plans & Pricing</h2>
+            <p>We standardize the offering into 4 tiers to eliminate "haggling" and streamline operations.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th width="20%">Plan Name</th>
+                        <th width="30%">Target & Scope</th>
+                        <th width="25%">Client Pricing (Monthly)</th>
+                        <th width="25%">Nanny Salary (Est)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>Plan A: Day Care</strong><br>
+                            <span class="tag tag-blue">Toddlers 1-8y</span>
+                        </td>
+                        <td>8 Hours/Day, 6 Days/Week.<br>Engagement, Feeding, Hygiene.</td>
+                        <td class="money">₹30,000</td>
+                        <td>₹18k - ₹20k</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Plan B: Infant Pro</strong><br>
+                            <span class="tag tag-green">Newborn 0-12m</span>
+                        </td>
+                        <td>Specialist Care.<br>Sterilization, Massage, Sleep Training.</td>
+                        <td class="money">₹40,000</td>
+                        <td>₹25k - ₹28k</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Plan C: Live-In</strong><br>
+                            <span class="tag tag-blue">Premium</span>
+                        </td>
+                        <td>24x7 Presence (10h work).<br>For HNWIs requiring full support.</td>
+                        <td class="money">₹50,000</td>
+                        <td>₹30k - ₹35k</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Plan D: Twins</strong><br>
+                            <span class="tag tag-red">High Intensity</span>
+                        </td>
+                        <td>Dual Care / Shift System.<br>For twins or complex needs.</td>
+                        <td class="money">₹65,000</td>
+                        <td>₹45k - ₹50k</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card card-highlight">
+                <h4>Revenue Boosters (Add-ons)</h4>
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <div><strong>+ Registration Fee:</strong> ₹2,500<br><small>Non-refundable. Filters serious clients.</small></div>
+                    <div><strong>+ Fast-Track Backup:</strong> ₹3,000/mo<br><small>Guaranteed replacement in 12 hrs.</small></div>
+                    <div><strong>+ Medical Tie-up:</strong> ₹1,000/mo<br><small>Monthly wellness check for child.</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="infrastructure">
+            <h2 class="section-header">4. Operational Infrastructure (The Moat)</h2>
+            <p>This is what differentiates us from a "WhatsApp Agency." We build assets that guarantee quality.</p>
+
+            <h3 id="academy">A. The "EzyNanny Academy"</h3>
+            <p>Every candidate passes a <strong>4-Day Intensive Bootcamp</strong>. No Certificate = No Deployment.</p>
+            <table>
+                <tr>
+                    <th width="20%">Module</th>
+                    <th>Syllabus Details</th>
+                    <th>Pass Criteria</th>
+                </tr>
+                <tr>
+                    <td><strong>1. Bio-Safety</strong></td>
+                    <td>Handwashing (WHO Std), Bottle Sterilization, Diaper Disposal, Personal Hygiene (Nails/Hair).</td>
+                    <td>Practical Demo</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Infant Safety</strong></td>
+                    <td>CPR Basics, Choking Hazards (Heimlich), Fever Management, SIDS Prevention.</td>
+                    <td>Simulation</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Routine</strong></td>
+                    <td>Sleep Logs, Feeding Schedules, Solids Introduction (Weaning), Burping techniques.</td>
+                    <td>Written Quiz</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Soft Skills</strong></td>
+                    <td>"No Phone" Policy, Privacy (No photos), Feedback acceptance, Emergency Dialing.</td>
+                    <td>Roleplay</td>
+                </tr>
+            </table>
+
+            <div class="grid-2">
+                <div class="card" id="hostel">
+                    <h3>B. The Transit Hostel</h3>
+                    <p><strong>The Strategy:</strong> To guarantee backups within 24 hours, we need a "Bench" that is accessible instantly, not sitting in a village.</p>
+                    <ul class="check-list">
+                        <li><strong>Capacity:</strong> 15 Bed Dormitory.</li>
+                        <li><strong>Usage:</strong> Housing for Trainees + Housing for "Bench" Nannies + Weekend stay for Live-ins.</li>
+                        <li><strong>Security:</strong> Biometric Access, Female Warden, CCTV.</li>
+                    </ul>
+                </div>
+                <div class="card" id="biosafety">
+                    <h3>C. Bio-Safety & Uniforms</h3>
+                    <p><strong>The Visual Brand:</strong></p>
+                    <ul class="check-list">
+                        <li><strong>Uniform:</strong> 2 Sets of Scrubs (Blue/Teal) + Waterproof Apron.</li>
+                        <li><strong>Care Kit:</strong> Sanitizer, Thermometer, Nail Cutter (Personal).</li>
+                    </ul>
+                    <p><strong>Vaccination Passport (Mandatory):</strong></p>
+                    <ul class="check-list">
+                        <li>Hepatitis B & Typhoid</li>
+                        <li>Tdap (Tetanus/Diphtheria/Pertussis)</li>
+                        <li>TB Screening (Chest X-Ray)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="operations">
+            <h2 class="section-header">5. Operations & SOPs</h2>
+            
+            <h3 id="sourcing">5.1 Sourcing Channels</h3>
+            <ul class="check-list">
+                <li><strong>Internal Mining:</strong> Filter EzyHelpers DB (5 years) for maids with >3y tenure. Upskill them.</li>
+                <li><strong>Referral Program:</strong> "Bring a Friend" Bonus (₹1,000) for existing staff.</li>
+                <li><strong>Partner Network:</strong> Verified agents in migrant belts (Odisha/Jharkhand) with strict KYC.</li>
+            </ul>
+
+            <h3 id="verification">5.2 The 5-Step Verification Gate</h3>
+            <div class="grid-4" style="text-align: center; font-size: 0.85rem;">
+                <div class="card"><strong>1. KYC</strong><br>Aadhaar + Address Proof</div>
+                <div class="card"><strong>2. Reference</strong><br>Call 2 Past Employers</div>
+                <div class="card"><strong>3. Police</strong><br>Criminal Record Check</div>
+                <div class="card"><strong>4. Medical</strong><br>Infectious Disease Test</div>
+            </div>
+
+            <h3 id="replacement">5.3 SOP: Replacement Protocol</h3>
+            <div class="card">
+                <p><strong>Goal:</strong> Zero service disruption.</p>
+                <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Trigger:</strong> Nanny sick / resigns / client unhappy.</li>
+                    <li><strong>Action (2 Hours):</strong> RM acknowledges. Activates "Bench" from Hostel.</li>
+                    <li><strong>Action (24 Hours):</strong> 
+                        <ul>
+                            <li><strong>Temp:</strong> Deploy Bench Nanny (if urgent).</li>
+                            <li><strong>Perm:</strong> Share 3 profiles for interviews.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Handover:</strong> 1-Day overlap between Old and New nanny (mandatory).</li>
+                </ol>
+            </div>
+
+            <h3 id="escalation">5.4 SOP: Safety Escalation Matrix</h3>
+            <table style="margin-top: 1rem;">
+                <tr>
+                    <th>Severity</th>
+                    <th>Scenario</th>
+                    <th>Action Owner</th>
+                    <th>Action Required</th>
+                </tr>
+                <tr>
+                    <td><strong>Level 1</strong></td>
+                    <td>Late arrival, Hygiene slip, Phone usage.</td>
+                    <td>RM</td>
+                    <td>Formal Warning. Record in MIS.</td>
+                </tr>
+                <tr>
+                    <td><strong>Level 2</strong></td>
+                    <td>Argument, Negligence (e.g. dirty bottles).</td>
+                    <td>Ops Head</td>
+                    <td>Suspension (3 Days). Retraining at Hostel.</td>
+                </tr>
+                <tr>
+                    <td><strong>Level 3</strong></td>
+                    <td>Theft, Physical Abuse, Leaving child alone.</td>
+                    <td>Founder</td>
+                    <td><strong>Immediate Termination.</strong> Police FIR. Lifetime Ban.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="governance">
+            <h2 class="section-header">6. Governance: Client & Nanny</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <h3>Client Charter (Expectations)</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Attached to every contract to prevent scope creep.</p>
+                    <table class="dos-table">
+                        <tr><td><strong>IN SCOPE</strong></td><td><strong>OUT OF SCOPE</strong></td></tr>
+                        <tr><td>Bathing & Feeding Baby</td><td>Cleaning Toilets</td></tr>
+                        <tr><td>Cooking for Baby</td><td>Cooking for Adults/Guests</td></tr>
+                        <tr><td>Washing Baby Clothes</td><td>General House Laundry</td></tr>
+                        <tr><td>Tidying Nursery</td><td>Walking the Dog</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h3>Nanny Code of Conduct</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Signed by Nanny. Violation = 3 Strike Policy.</p>
+                    <table class="dos-table">
+                        <tr><td><strong>DO</strong></td><td><strong>DON'T</strong></td></tr>
+                        <tr><td>Wash hands on entry</td><td>Use video calls on duty</td></tr>
+                        <tr><td>Wear Uniform daily</td><td>Kiss baby on lips (Hygiene)</td></tr>
+                        <tr><td>Inform RM of leaves</td><td>Ask client for loans</td></tr>
+                        <tr><td>Follow sleep log</td><td>Sleep while baby is awake</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>Sales Script (Discovery Call)</h3>
+            <div class="script-box">
+[RM]: "Hi [Name], I’m calling from EzyNanny. To ensure we match the perfect nanny, I need 5 minutes to understand your routine."
+
+[Needs Analysis]: "Is your child on solids or milk? Any allergies? Are you looking for 'Live-in' or 'Day' support?"
+
+[The 'Managed' Pitch]: "Unlike a standard agency, we don't just place and leave. We are a MANAGED service. 
+1. We handle verification & medical checks. 
+2. We train them on hygiene/safety. 
+3. We provide a guaranteed backup within 24 hours via our own hostel. 
+4. You get a dedicated Relationship Manager."
+
+[Closing]: "Our packages start at ₹30k/month. This includes full management. Shall I send profiles?"
+            </div>
+        </section>
+
+        <section id="financials">
+            <h2 class="section-header">7. Unit Economics</h2>
+            <p>Analysis per "Live-In" Client (Plan C). This proves the model's viability.</p>
+            
+            <table style="max-width: 800px;">
+                <tr>
+                    <td style="background: #f8fafc; font-weight: 600;">Revenue (Client Fee)</td>
+                    <td class="money" style="color: var(--success); text-align: right;">₹ 50,000</td>
+                </tr>
+                <tr>
+                    <td>Less: Nanny Salary</td>
+                    <td class="money" style="text-align: right; color: var(--danger);">(₹ 32,000)</td>
+                </tr>
+                <tr>
+                    <td>Less: Hostel/Infra Allocation</td>
+                    <td class="money" style="text-align: right; color: var(--danger);">(₹ 1,500)</td>
+                </tr>
+                <tr>
+                    <td>Less: Uniform/Kit Amortization</td>
+                    <td class="money" style="text-align: right; color: var(--danger);">(₹ 500)</td>
+                </tr>
+                <tr>
+                    <td>Less: Ops/RM Cost</td>
+                    <td class="money" style="text-align: right; color: var(--danger);">(₹ 2,000)</td>
+                </tr>
+                <tr style="background: #eff6ff; border-top: 2px solid var(--accent);">
+                    <td style="font-weight: 800;">NET PROFIT (EBITDA)</td>
+                    <td class="money" style="text-align: right; color: var(--accent); font-size: 1.2rem;">₹ 14,000 (28%)</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="roadmap">
+            <h2 class="section-header">8. 90-Day Execution Roadmap</h2>
+            <div class="grid-3">
+                <article class="card">
+                    <h4>Stage 1: Foundation (Days 1-30)</h4>
+                    <ul class="check-list">
+                        <li><strong>Infra:</strong> Rent Hostel, Setup Bio-metric.</li>
+                        <li><strong>Team:</strong> Hire 1 Ops Mgr, 1 Trainer.</li>
+                        <li><strong>Supply:</strong> Filter Top 50 maids from DB.</li>
+                        <li><strong>Sales:</strong> Close 5 Beta Clients.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h4>Stage 2: Discipline (Days 31-60)</h4>
+                    <ul class="check-list">
+                        <li><strong>Process:</strong> Launch Academy. Start Training.</li>
+                        <li><strong>Verification:</strong> Complete Police Check for Batch 1.</li>
+                        <li><strong>Growth:</strong> Referral Program Live.</li>
+                        <li><strong>Goal:</strong> 15 Active Clients.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h4>Stage 3: Scale (Days 61-90)</h4>
+                    <ul class="check-list">
+                        <li><strong>Tech:</strong> Migrate Sheets to CRM (Zoho).</li>
+                        <li><strong>Channels:</strong> Partner with 2 Maternity Hospitals.</li>
+                        <li><strong>Staff:</strong> Hire full-time Recruiter.</li>
+                        <li><strong>Goal:</strong> 30 Active Clients.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="mis">
+            <h2 class="section-header">9. MIS Architecture</h2>
+            <p>Data tracking infrastructure to ensure we are board-compliant.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Master Sheet 1: Clients</h4>
+                    <ul>
+                        <li>Client ID & Name</li>
+                        <li>Assigned Nanny ID</li>
+                        <li>Plan Type & Fee</li>
+                        <li>Renewal Date</li>
+                        <li>Complaint Count</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Master Sheet 2: Nannies</h4>
+                    <ul>
+                        <li>Nanny ID & Name</li>
+                        <li>Verification Status (Y/N)</li>
+                        <li>Vaccination Status</li>
+                        <li>Training Score</li>
+                        <li>Status (Deployed/Bench)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
